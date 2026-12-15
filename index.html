@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Among Us Cardboard VR</title>
+
+<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+
+<style>
+body { margin: 0; }
+#start {
+  position: fixed;
+  z-index: 10;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  padding: 18px 28px;
+  font-size: 22px;
+  background: red;
+  color: white;
+  border: 3px solid white;
+  border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<button id="start">START AMONG US VR</button>
+
+<a-scene
+  vr-mode-ui="enabled: true"
+  renderer="colorManagement: true"
+  background="color: #080d20">
+
+  <a-assets>
+    <a-mixin id="crew"
+      geometry="primitive: capsule; radius: 0.38; height: 1.1"
+      material="color: red">
+    </a-mixin>
+  </a-assets>
+
+  <!-- FLOOR -->
+  <a-plane position="0 0 -5"
+    rotation="-90 0 0"
+    width="30" height="30"
+    color="#303747">
+  </a-plane>
+
+  <!-- ROOM -->
+  <a-box position="0 2 -10"
+    width="20" height="4" depth="0.3"
+    color="#59677c">
+  </a-box>
+
+  <a-box position="-10 2 -5"
+    width="0.3" height="4" depth="10"
+    color="#59677c">
+  </a-box>
+
+  <a-box position="10 2 -5"
+    width="0.3" height="4" depth="10"
+    color="#59677c">
+  </a-box>
+
+  <!-- PLAYER -->
+  <a-entity id="player" position="0 0 0">
+    <a-camera position="0 1.6 0"
+      wasd-controls="acceleration: 25"
+      look-controls="pointerLockEnabled: true">
+    </a-camera>
+  </a-entity>
+
+  <!-- CREWMATES -->
+  <a-entity position="-3 0 -6">
+    <a-entity mixin="crew"
+      material="color: red"></a-entity>
+    <a-sphere position="0 0.25 0.35"
+      radius="0.23"
+      scale="1 0.65 0.4"
+      material="color: #55dfff; metalness: 0.5">
+    </a-sphere>
+  </a-entity>
+
+  <a-entity position="0 0 -7">
+    <a-entity mixin="crew"
+      material="color: blue"></a-entity>
+    <a-sphere position="0 0.25 0.35"
+      radius="0.23"
+      scale="1 0.65 0.4"
+      material="color: #55dfff">
+    </a-sphere>
+  </a-entity>
+
+  <a-entity position="3 0 -6">
+    <a-entity mixin="crew"
+      material="color: green"></a-entity>
+    <a-sphere position="0 0.25 0.35"
+      radius="0.23"
+      scale="1 0.65 0.4"
+      material="color: #55dfff">
+    </a-sphere>
+  </a-entity>
+
+  <!-- TASK OBJECT -->
+  <a-box position="0 0.8 -4"
+    width="1.2" height="1.2" depth="0.6"
+    color="#20a9b9">
+  </a-box>
+
+  <a-text value="TASK: FIX WIRES"
+    position="-1 2 -4"
+    color="yellow"
+    width="5">
+  </a-text>
+
+  <!-- LIGHTING -->
+  <a-light type="ambient" intensity="1"></a-light>
+  <a-light type="directional"
+    position="0 5 5"
+    intensity="1">
+  </a-light>
+
+</a-scene>
+
+<script>
+document.getElementById("start").onclick = () => {
+  document.querySelector("a-scene").enterVR();
+  document.getElementById("start").style.display = "none";
+};
+</script>
+
+</body>
+</html>
